@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Code Plagiarism Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+        }
+        .result, .error {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+        .result {
+            background-color: #f0f9ff;
+            border: 1px solid #b3d9ff;
+        }
+        .error {
+            background-color: #ffe6e6;
+            border: 1px solid #ff9999;
+        }
+    </style>
+</head>
+<body>
+    <h1>Code Plagiarism Detection</h1>
+    <form method="post" enctype="multipart/form-data">
+        <label>Upload File 1:</label><br>
+        <input type="file" name="file1" required><br><br>
+        <label>Upload File 2:</label><br>
+        <input type="file" name="file2" required><br><br>
+        <input type="submit" value="Check Plagiarism">
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h2>Result: {{ result.prediction }}</h2>
+            <p>Confidence: {{ result.confidence }}%</p>
+            <h3>Feature Scores:</h3>
+            <ul>
+                {% for name, score in result.features.items() %}
+                    <li><strong>{{ name }}:</strong> {{ score }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>
