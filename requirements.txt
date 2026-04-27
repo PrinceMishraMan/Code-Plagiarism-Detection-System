@@ -3,5 +3,5 @@ pandas
 numpy
 gunicorn
 joblib
-sklearn
+scikit-learn
 Levenshtein
